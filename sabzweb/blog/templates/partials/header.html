@@ -1,0 +1,5 @@
+<form method="GET" action="{% url "blog:post_search" %}">
+    {% comment %} {% csrf_token %} {% endcomment %}
+    <input type="text" name="query" placeholder=" ....لطقا جستوجو کنید " required>
+    <input type="submit" value="جستوجو">
+</form>

@@ -1,0 +1,65 @@
+{% extends 'parent/base.html' %}
+{% block title%} post_details {% endblock %}
+{% load blog_tags %}
+{% load jformat %}
+
+{% block content %}
+    <div>
+        <div class= "title_details">
+            <h1>
+                <span>Post details</span>
+            </h1>
+        </div>
+        <div class= "time_author">
+            <div class= "time">
+                {{ post.publish |jformat:"%Y/%m/%d-%H:%M" }}
+            </div>
+            <div class= "author">
+                author: {{post.author}}
+            </div>
+
+        </div>
+        <div class= "description">
+            <p class= "type">{{post.description | markdown}}</p>
+        </div>
+
+        <div>
+            {% for img in post.images.all %}
+                <img src="{{ img.image_field.url }}" alt="{{img.title }}">
+            {% endfor %}
+        </div>
+
+    
+    </div>
+    <div>
+        {% with comments.count as cm_count %}
+        {{ cm_count }} comment{{ cm_count|pluralize}}
+        {% endwith %}
+    </div>
+
+    <div>
+        {% for cm in comments %}
+            {{ cm.name }}
+            <br>
+            {{ cm.body|markdown }}
+            <br>
+        {% empty %}
+            هیچ کامنتی وجود ندارد
+        {% endfor %}
+    </div>
+
+    <form method="post" action="{% url 'blog:post_comment' post.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="افزودن کامنت">
+    </form>
+
+    <div>
+        {% top_auhtor as best_author %}
+        <p>the best author: {{ best_author }}</p>
+    </div>
+    <span>{% censor 'hamidreza is not god' 'god'%}</span>
+
+{% endblock %}
+
+

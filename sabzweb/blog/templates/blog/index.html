@@ -1,0 +1,27 @@
+{% extends 'parent/base.html' %}
+{% block title%}simple tags{% endblock%}
+{% load blog_tags %}
+{% block content %}
+    <h2>آمار</h2>
+    <p> :تعداد پست ها {% total_posts %}</P>
+    <p> :تعداد کامنت ها {% total_comments %}</P>
+    <p> :اخرین پست {% last_post %}</p>
+
+
+    {% latest_posts 6 %}
+    <h2>:محبوب ترین پست ها </h2>
+    
+    <h2>پست  های حمیدرضا</h2>
+    {% post_hamid %}
+    <br>
+
+    <h2>پست  های مانی</h2>
+    {% post_mani %}
+    <br>
+
+    {% most_populer_post as mp_post%}
+    {% for post in mp_post%}
+        <a href="post.get_absolute_url">{{ post.title }}: with {{ post.count_comment }} comment{{post.count_comment|pluralize}}</a>
+        <br>
+    {% endfor %}
+{% endblock %}

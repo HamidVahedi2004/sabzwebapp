@@ -1,0 +1,31 @@
+{% extends 'parent/base.html' %}
+{% block title%} ticket form {% endblock %}
+{% load jformat %}
+
+
+{% block content %}
+   <form method= "post">
+   {% csrf_token %}
+      {{ form.as_p}}
+   <input type="submit" value="ثبت تیکت">
+   </form>
+
+   {% if form.errors %}
+      debug your form!
+      <br>
+      {% for field in form%}
+         {% if field.errors %}
+            {% for error in field.errors %}
+               {{ field.label }}: {{error}}
+            {% endfor %}
+         {% endif %}
+      {% endfor %}
+   {% endif %}
+   <br>
+
+   {% if form.non_field_errors %}
+      {{ form.non_field_errors }}  
+   {% endif %}
+   <br>
+{% endblock %}
+

@@ -1,0 +1,13 @@
+{% extends 'parent/base.html' %}
+{% block title%}Post Search{% endblock%}
+{% load blog_tags %}
+{% block content %}
+    {% if query%}
+        result of your search:{{result.count}}
+    {% endif %}
+    <br>
+    {% for post in result%}
+        <a href="{{post.get_absolute_url}}">{{post.title}}</a>
+        <p>{{post.description}}</p>
+    {% endfor %}
+{% endblock %}
